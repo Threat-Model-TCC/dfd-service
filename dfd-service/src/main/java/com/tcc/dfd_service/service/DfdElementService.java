@@ -5,6 +5,7 @@ import com.tcc.dfd_service.dto.UpsertDfdElementDTO;
 import com.tcc.dfd_service.entity.*;
 import com.tcc.dfd_service.entity.Process;
 import com.tcc.dfd_service.mapper.DfdElementMapper;
+import com.tcc.dfd_service.repository.DataFlowRepository;
 import com.tcc.dfd_service.repository.DfdElementRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +19,7 @@ public class DfdElementService {
 
     private final DfdElementRepository dfdElementRepository;
     private final DfdElementMapper dfdElementMapper;
+    private final DataFlowRepository dataFlowRepository;
 
     @Transactional
     public void createOrUpdate(Long dfdId, UpsertDfdElementDTO dto) {
@@ -79,6 +81,7 @@ public class DfdElementService {
     @Transactional
     public void deleteDfdElement(Long id) {
         DfdElement dbElement = getById(id);
+        dataFlowRepository.deleteByElementId(dbElement.getId());
         dfdElementRepository.delete(dbElement);
     }
 }
