@@ -138,7 +138,7 @@ export default function DfdCanvas({
       if (!node.id.startsWith('temp_')) {
         try {
           // Axios automatically throws to the catch block on failure
-          await api.delete(`/dfd-elements/${node.id}`);
+          await api.delete(`/dfd/elements/${node.id}`);
         } catch (err) {
           console.error(`Falha ao excluir o nó ${node.id} no backend:`, err);
         }
